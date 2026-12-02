@@ -1,0 +1,52 @@
+name: Daily Brief
+
+on:
+  schedule:
+    # 7:30am Sydney in summer (20:30 UTC) and in winter (21:30 UTC).
+    # The script only sends once per day, so the extra run just exits.
+    - cron: "30 20 * * *"
+    - cron: "30 21 * * *"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Send now even if today's brief already went out"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-brief
+  cancel-in-progress: false
+
+jobs:
+  brief:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Build and send the brief
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          BRIEF_TO: ${{ secrets.BRIEF_TO }}
+        run: python brief.py ${{ inputs.force && '--force' || '' }}
+
+      - name: Save what was sent and what it cost
+        if: always()
+        run: |
+          git config user.name "daily-brief-bot"
+          git config user.email "daily-brief-bot@users.noreply.github.com"
+          git add state archive 2>/dev/null || true
+          git diff --cached --quiet || git commit -m "Brief state $(date -u +%F)"
+          git push
