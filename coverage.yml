@@ -48,14 +48,6 @@ groups:
         name: Jumbo Interactive
         aliases: [Jumbo Interactive, Oz Lotteries]
         operates_in: [Australia, United Kingdom, Canada]
-      SGR:
-        name: Star Entertainment
-        aliases: [Star Entertainment, The Star Sydney, The Star Gold Coast, Queen's Wharf]
-        operates_in: [Australia]
-      SKC:
-        name: SkyCity Entertainment
-        aliases: [SkyCity, Sky City]
-        operates_in: [New Zealand, Australia]
     themes:
       - poker machine reform NSW
       - gaming machine tax
@@ -174,16 +166,14 @@ watch:
     tickers: [TLC, JIN]
   - name: Liquor & Gaming NSW
     url: https://www.liquorandgaming.nsw.gov.au/news-and-media
-    tickers: [ALL, LNW, SGR, TAH, TLC]
+    tickers: [ALL, LNW, TAH, TLC]
   - name: NSW Independent Casino Commission
     url: https://www.nicc.nsw.gov.au/
-    tickers: [SGR]
   - name: Victorian Gambling and Casino Control Commission
     url: https://www.vgccc.vic.gov.au/
     tickers: [TAH, TLC, ALL, LNW]
   - name: NZ Gambling Commission
     url: https://www.gamblingcommission.govt.nz/
-    tickers: [SKC]
   - name: BITRE domestic airline activity
     url: https://www.bitre.gov.au/publications/ongoing/domestic_airline_activity-monthly_publications
     tickers: [QAN, VGN]
@@ -239,6 +229,4 @@ blocked:
   - webull
   - ticker report
   - defense world
-  - thelott.com
   - independent.co.uk/games
-  - racenet
