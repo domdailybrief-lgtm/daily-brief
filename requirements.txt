@@ -4,4 +4,5 @@ requests>=2.32
 trafilatura>=2.0
 googlenewsdecoder>=0.2
 pydantic>=2.0
+pyyaml>=6.0
 tzdata

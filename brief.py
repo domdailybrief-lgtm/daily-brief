@@ -1,9 +1,9 @@
-"""Daily Brief: collect news, screen and summarise with Claude, email it.
+"""Daily Brief: collect news and primary sources, screen and summarise with Claude, email it.
 
   python brief.py              normal run (sends once a day after the send time)
   python brief.py --force      send now even if already sent today
   python brief.py --no-send    full run with Claude, saves preview.html, sends nothing
-  python brief.py --dry-run    no Claude and no email, just collects news into preview.html
+  python brief.py --dry-run    no Claude and no email, just builds preview.html
 """
 import argparse
 import datetime as dt
@@ -19,6 +19,7 @@ from zoneinfo import ZoneInfo
 import ai
 import config
 import news
+import watch
 from render import render
 
 SYD = ZoneInfo("Australia/Sydney")
@@ -38,7 +39,7 @@ def save(name: str, data) -> None:
 
 
 def send_email(subject: str, page: str) -> None:
-    sender = os.environ["GMAIL_ADDRESS"]
+    sender = os.environ["GMAIL_ADDRESS"].strip()
     to = [a.strip() for a in os.environ["BRIEF_TO"].split(",") if a.strip()]
     msg = MIMEMultipart("alternative")
     msg["Subject"] = subject
@@ -47,9 +48,20 @@ def send_email(subject: str, page: str) -> None:
     msg.attach(MIMEText("Your email app needs HTML to show this brief.", "plain", "utf-8"))
     msg.attach(MIMEText(page, "html", "utf-8"))
     with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=60) as smtp:
-        smtp.login(sender, os.environ["GMAIL_APP_PASSWORD"])
+        smtp.login(sender, os.environ["GMAIL_APP_PASSWORD"].replace(" ", ""))
         smtp.sendmail(sender, to, msg.as_string())
     print(f"Sent to {len(to)} recipient(s)")
+
+
+def friendly(error: str) -> str:
+    e = error.lower()
+    if "credit balance" in e:
+        return "Anthropic credit has run out. Top up at console.anthropic.com."
+    if "401" in e or "api key" in e or "x-api-key" in e or "anthropic_api_key" in e:
+        return "Anthropic rejected the API key. Re-paste the ANTHROPIC_API_KEY secret on GitHub."
+    if "404" in e and "model" in e:
+        return f"Anthropic did not recognise the model ({config.MODEL})."
+    return error
 
 
 def main() -> int:
@@ -65,24 +77,56 @@ def main() -> int:
     sending = not (args.dry_run or args.no_send)
 
     # The schedule fires twice (for daylight saving). Only the first run after send time does the work.
+    last = load("last_sent.json", {})
     if sending and not args.force:
         if (now.hour, now.minute) < (config.SEND_HOUR, config.SEND_MINUTE - 15):
             print(f"Too early ({now:%H:%M} Sydney). Nothing to do.")
             return 0
-        if load("last_sent.json", {}).get("date") == today.isoformat():
+        if last.get("date") == today.isoformat():
             print("Already sent today. Nothing to do.")
             return 0
 
+    coverage, coverage_problem = config.load_coverage()
+    want = coverage["stories_per_section"]
+    all_companies = {t: c for g in coverage["groups"] for t, c in g["companies"].items()}
     costs = load("costs.json", {})
     sent = load("sent.json", [])
-    budget = ai.Budget(costs, today)
+    wstate = load("watch.json", {})
+    budget = ai.Budget(costs, today, coverage["monthly_budget_usd"])
     print(f"AI allowance today: US${budget.allowance:.4f}")
-
     now_utc = dt.datetime.now(dt.timezone.utc)
+
+    # ---- primary sources ----
+    print("\n== Updated websites")
+    since = now_utc - dt.timedelta(hours=24)
+    if last.get("at"):
+        since = min(since, max(dt.datetime.fromisoformat(last["at"]), now_utc - dt.timedelta(hours=72)))
+    asx_items, asx_failed = watch.asx_announcements(list(all_companies), since)
+    print(f"  ASX: {len(asx_items)} announcements" + (f", failed for {', '.join(asx_failed)}" if asx_failed else ""))
+    agem_data, site_changes = None, []
+    for site in coverage["watch"]:
+        kind = site.get("type", "page")
+        try:
+            if kind == "agem":
+                agem_data = watch.agem(wstate, site.get("tickers", ["ALL", "LNW"]))
+                print(f"  AGEM: {'new month ' + agem_data['month'] if agem_data else 'no new month'}")
+            elif kind == "page" and site.get("url"):
+                change = watch.page_changes(site, wstate)
+                print(f"  {'CHANGED' if change else 'same   '} {site['name']}")
+                if change:
+                    site_changes.append(change)
+        except Exception as exc:
+            print(f"  ! {site.get('name')}: {type(exc).__name__} {exc}")
+    if use_ai:
+        ai.site_notes(budget, site_changes, all_companies)
+        if agem_data:
+            ai.agem_note(budget, agem_data)
+
+    # ---- news ----
     sections, chosen_words = [], []
-    for group in config.GROUPS:
+    for group in coverage["groups"]:
         print(f"\n== {group['name']}")
-        stories = news.merge_duplicates(news.collect_group(group, now_utc))
+        stories = news.merge_duplicates(news.collect_group(group, coverage, now_utc))
         stories = news.drop_already_sent(stories, sent, today)
         stories = [
             s for s in stories
@@ -90,41 +134,47 @@ def main() -> int:
         ]
         print(f"  {len(stories)} new stories after merging and removing repeats")
 
-        picked = ai.screen(budget, group, stories) if use_ai and stories else None
+        # Ask for a few spare picks: some get dropped once the article is opened (too old, blocked site).
+        picked = ai.screen(budget, group, stories, want + 5) if use_ai and stories else None
         if picked is None:
-            picked = ai.fallback_screen(group, stories)
-        news.attach_article_text(picked)
-        print(f"  full text for {sum(1 for s in picked if s['text'])} of {len(picked)}")
+            picked = ai.fallback_screen(group, stories, want + 5, news.tag_tickers)
+        picked = news.attach_article_text(picked, coverage, today)[:want]
+        print(f"  kept {len(picked)}, full text for {sum(1 for s in picked if s['text'])}")
         if use_ai and picked:
             ai.summarise(budget, group, picked)
 
         chosen_words.extend(s["words"] for s in picked)
         sections.append({
-            "key": group["key"],
-            "name": group["name"],
-            "tickers": list(group["companies"]),
-            "stories": picked,
+            "key": group["key"], "name": group["name"],
+            "tickers": list(group["companies"]), "stories": picked,
         })
 
-    top = ai.top_stories(budget, sections) if use_ai else []
+    top = ai.top_stories(budget, sections, config.TOP_STORIES) if use_ai else []
 
+    # ---- email ----
     budget.commit()
     notices = []
-    if budget.skipped:
+    if coverage_problem:
+        notices.append(coverage_problem)
+    if budget.errors:
         notices.append(
-            "Summaries were partly skipped today to stay inside the monthly AI budget "
-            f"({', '.join(budget.skipped)}). Headlines and links are complete."
+            "Claude could not write summaries today: " + " ".join(friendly(e) for e in budget.errors)
+            + " The stories below were picked without AI, by company name."
         )
-    if budget.month_total >= 0.9 * config.MONTHLY_BUDGET_USD:
+    elif budget.skipped:
         notices.append(
-            f"AI spend this month is US${budget.month_total:.2f} of the US${config.MONTHLY_BUDGET_USD:.2f} limit."
+            f"Some summaries were skipped to stay inside the US${budget.monthly_usd:.2f} monthly AI budget "
+            f"({', '.join(budget.skipped)})."
         )
+    if budget.month_total >= 0.9 * budget.monthly_usd:
+        notices.append(f"AI spend this month is US${budget.month_total:.2f} of the US${budget.monthly_usd:.2f} limit.")
     cost_line = (
         f"AI cost today US${budget.spent_today:.3f}, this month US${budget.month_total:.2f} "
-        f"of US${config.MONTHLY_BUDGET_USD:.2f}. Model {config.MODEL}. "
-        "Stories already sent in the last 7 days are left out."
+        f"of US${budget.monthly_usd:.2f}. Model {config.MODEL}. "
+        "News from the last 24 hours only. Stories sent in the last 7 days are left out."
     )
-    subject, page = render(today, sections, top, cost_line, notices)
+    watch_block = {"agem": agem_data, "sites": site_changes, "asx": asx_items}
+    subject, page = render(today, sections, top, watch_block, cost_line, notices)
 
     if not sending:
         if use_ai:
@@ -144,7 +194,8 @@ def main() -> int:
             sent.append({"date": today.isoformat(), "title": s["title"], "words": sorted(s["words"])})
     save("sent.json", sent)
     save("costs.json", costs)
-    save("last_sent.json", {"date": today.isoformat(), "at": now.isoformat()})
+    save("watch.json", wstate)
+    save("last_sent.json", {"date": today.isoformat(), "at": now_utc.isoformat()})
     ARCHIVE.mkdir(exist_ok=True)
     (ARCHIVE / f"{today.isoformat()}.html").write_text(page, encoding="utf-8")
     for old in ARCHIVE.glob("*.html"):

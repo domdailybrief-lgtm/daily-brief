@@ -1,76 +1,70 @@
-"""Everything you might want to change lives in this file."""
+"""Fixed settings live here. Coverage, searches and watched sites live in coverage.yml."""
+from pathlib import Path
+
+import yaml
+
+ROOT = Path(__file__).resolve().parent
 
 # Claude model and its price in US dollars per million tokens
 MODEL = "claude-haiku-5-5"
 PRICE_IN_PER_M = 0.10
 PRICE_OUT_PER_M = 0.50
 
-# Hard monthly AI budget in US dollars. The script spreads this evenly over the
-# days left in the month and stops calling Claude once a day's share is used.
-MONTHLY_BUDGET_USD = 1.00
-
-# Send time in Sydney (the GitHub schedule runs twice so daylight saving is covered)
 SEND_HOUR = 7
 SEND_MINUTE = 30
-
-STORIES_PER_GROUP = 15
 TOP_STORIES = 5
-LOOKBACK_HOURS = 48          # only consider news from the last two days
-REPEAT_WINDOW_DAYS = 7       # never resend a story sent in the last week
+REPEAT_WINDOW_DAYS = 7      # never resend a story sent in the last week
 RESULTS_PER_QUERY = 20
+LOOKBACK_HOURS = 24         # Google News results must be from the last day
 
-GROUPS = [
-    {
-        "key": "gaming",
-        "name": "Gaming",
-        "companies": {
-            "TAH": "Tabcorp Holdings",
-            "TLC": "The Lottery Corporation",
-            "JIN": "Jumbo Interactive",
-            "SGR": "Star Entertainment Group",
-            "SKC": "SkyCity Entertainment",
-            "ALL": "Aristocrat Leisure",
-            "LNW": "Light & Wonder",
-        },
-        "queries": [
-            "Tabcorp", "\"Lottery Corporation\"", "\"Jumbo Interactive\"",
-            "\"Star Entertainment\"", "SkyCity casino", "\"Aristocrat Leisure\"",
-            "\"Light & Wonder\"", "poker machine reform Australia",
-            "online wagering advertising ban Australia", "casino regulator Australia",
-            "Oz Lotto Powerball jackpot", "gaming machine cashless card",
-        ],
-    },
-    {
-        "key": "transport",
-        "name": "Transport",
-        "companies": {
-            "QAN": "Qantas Airways",
-            "VGN": "Virgin Australia",
-            "FLT": "Flight Centre Travel Group",
-            "AZJ": "Aurizon Holdings",
-            "BXB": "Brambles",
-        },
-        "queries": [
-            "Qantas", "\"Virgin Australia\"", "\"Flight Centre\"", "Aurizon",
-            "Brambles CHEP", "Australia airfares", "jet fuel price airlines",
-            "Australian outbound travel demand", "rail freight Australia coal grain",
-            "pallet pooling supply chain",
-        ],
-    },
-    {
-        "key": "infrastructure",
-        "name": "Infrastructure",
-        "companies": {
-            "TCL": "Transurban Group",
-            "ALX": "Atlas Arteria",
-            "DBI": "Dalrymple Bay Infrastructure",
-            "CWY": "Cleanaway Waste Management",
-        },
-        "queries": [
-            "Transurban", "\"Atlas Arteria\"", "\"Dalrymple Bay\"", "Cleanaway",
-            "toll road Australia", "APRR toll France", "Chicago Skyway",
-            "Queensland metallurgical coal exports", "waste levy Australia",
-            "infrastructure regulated asset pricing Australia",
-        ],
-    },
-]
+
+def load_coverage() -> tuple[dict, str | None]:
+    """Returns (coverage, problem). A broken file never stops the brief: it says what is wrong."""
+    path = ROOT / "coverage.yml"
+    backup = ROOT / "state" / "coverage_last_good.yml"
+    problems = []
+    try:
+        text = path.read_text(encoding="utf-8")
+        data = yaml.safe_load(text)
+        if not isinstance(data, dict) or not data.get("groups"):
+            raise yaml.YAMLError("no groups found")
+        backup.parent.mkdir(exist_ok=True)
+        backup.write_text(text, encoding="utf-8")
+    except yaml.YAMLError as exc:
+        mark = getattr(exc, "problem_mark", None)
+        where = f" near line {mark.line + 1}" if mark else ""
+        problems.append(
+            f"coverage.yml could not be read{where}, so yesterday's version was used. "
+            "Check the indentation there."
+        )
+        data = yaml.safe_load(backup.read_text(encoding="utf-8")) if backup.exists() else {}
+
+    settings = data.get("settings") or {}
+    groups = []
+    for g in data.get("groups") or []:
+        companies = {}
+        for ticker, info in (g.get("companies") or {}).items():
+            info = info or {}
+            companies[str(ticker).upper()] = {
+                "name": info.get("name") or str(ticker),
+                "aliases": [str(a) for a in info.get("aliases") or []],
+                "operates_in": [str(c) for c in info.get("operates_in") or ["Australia"]],
+            }
+        if not g.get("key") or not companies:
+            problems.append(f"a group in coverage.yml is missing its key or companies ({g.get('name')})")
+            continue
+        groups.append({
+            "key": str(g["key"]),
+            "name": str(g.get("name") or g["key"]).strip(),
+            "companies": companies,
+            "themes": [str(t) for t in g.get("themes") or []],
+        })
+    coverage = {
+        "stories_per_section": int(settings.get("stories_per_section", 10)),
+        "monthly_budget_usd": float(settings.get("monthly_budget_usd", 1.0)),
+        "max_article_age_days": int(settings.get("max_article_age_days", 3)),
+        "groups": groups,
+        "watch": [w for w in data.get("watch") or [] if isinstance(w, dict)],
+        "blocked": [str(b).lower() for b in data.get("blocked") or []],
+    }
+    return coverage, (" ".join(problems) or None)

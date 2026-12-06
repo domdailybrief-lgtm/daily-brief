@@ -1,0 +1,244 @@
+# ============================================================
+#  MATT'S COVERAGE: everything the Daily Brief searches for
+# ============================================================
+#  How to edit (on github.com, from any computer):
+#    1. Open this file in the daily-brief repository
+#    2. Click the pencil icon (top right of the file)
+#    3. Change what you need, keeping the same indentation (spaces, never tabs)
+#    4. Click "Commit changes", then "Commit changes" again
+#  The next morning's brief uses your changes. If you break the format,
+#  the brief still sends and tells you at the top which line is wrong.
+#
+#  companies   ASX tickers covered, the names news uses for them, and the
+#              countries they operate in (overseas news only counts if it is
+#              about one of these countries)
+#  themes      searches that find news about the stocks WITHOUT naming them
+#              (regulation, demand data, costs, competitors). Add freely.
+#  watch       primary-source websites checked every morning. Anything new
+#              since yesterday goes in "Updated websites" in the email.
+#  blocked     news sites that are never included (retail and quote pages)
+# ============================================================
+
+settings:
+  stories_per_section: 10
+  monthly_budget_usd: 1.00     # hard AI spending cap, spread evenly over the month
+  max_article_age_days: 3      # drop articles whose own publish date is older than this
+
+groups:
+  - key: gaming
+    name: Gaming
+    companies:
+      ALL:
+        name: Aristocrat Leisure
+        aliases: [Aristocrat, Aristocrat Gaming, Aristocrat Interactive, Product Madness]
+        operates_in: [Australia, United States, Canada, United Kingdom, New Zealand]
+      LNW:
+        name: Light & Wonder
+        aliases: [Light & Wonder, Light and Wonder, SciPlay]
+        operates_in: [United States, Australia, United Kingdom, Canada]
+      TAH:
+        name: Tabcorp
+        aliases: [Tabcorp, TAB, Sky Racing]
+        operates_in: [Australia]
+      TLC:
+        name: The Lottery Corporation
+        aliases: [Lottery Corporation, The Lott, Oz Lotto, Powerball, Keno]
+        operates_in: [Australia]
+      JIN:
+        name: Jumbo Interactive
+        aliases: [Jumbo Interactive, Oz Lotteries]
+        operates_in: [Australia, United Kingdom, Canada]
+      SGR:
+        name: Star Entertainment
+        aliases: [Star Entertainment, The Star Sydney, The Star Gold Coast, Queen's Wharf]
+        operates_in: [Australia]
+      SKC:
+        name: SkyCity Entertainment
+        aliases: [SkyCity, Sky City]
+        operates_in: [New Zealand, Australia]
+    themes:
+      - poker machine reform NSW
+      - gaming machine tax
+      - cashless gaming card
+      - pokies venue caps Victoria
+      - wagering advertising ban
+      - point of consumption tax wagering
+      - BetStop self exclusion
+      - racing industry funding
+      - Powerball jackpot
+      - Oz Lotto jackpot
+      - Keno licence
+      - lottery licence Australia
+      - casino AUSTRAC
+      - Independent Casino Commission
+      - Queensland casino regulator
+      - New Zealand online casino licence
+      - New Zealand gambling law
+      - Nevada gaming win
+      - Las Vegas Strip visitation
+      - US iGaming legalisation
+      - sweepstakes casino ban
+      - social casino games revenue
+      - AGEM index
+
+  - key: transport
+    name: Transport
+    companies:
+      QAN:
+        name: Qantas Airways
+        aliases: [Qantas, Jetstar, Qantas Loyalty]
+        operates_in: [Australia, New Zealand]
+      VGN:
+        name: Virgin Australia
+        aliases: [Virgin Australia, Velocity Frequent Flyer]
+        operates_in: [Australia]
+      FLT:
+        name: Flight Centre Travel Group
+        aliases: [Flight Centre, FCM Travel, Corporate Traveller, Travel Associates]
+        operates_in: [Australia, New Zealand, United Kingdom, United States, Canada, South Africa]
+      AZJ:
+        name: Aurizon
+        aliases: [Aurizon, Aurizon Network]
+        operates_in: [Australia]
+      BXB:
+        name: Brambles
+        aliases: [Brambles, CHEP]
+        operates_in: [United States, Europe, Australia]
+    themes:
+      - domestic airfares Australia
+      - ACCC airline competition
+      - jet fuel price
+      - Western Sydney Airport airlines
+      - Sydney Airport slots
+      - Rex Airlines
+      - airline pilots industrial action Australia
+      - Airbus A321XLR delivery
+      - Australians travelling overseas
+      - international tourism arrivals Australia
+      - corporate travel demand
+      - Australian dollar travel
+      - Queensland coal rail
+      - QCA access undertaking
+      - Bowen Basin coal mine
+      - grain harvest rail freight
+      - US consumer staples volumes
+      - pallet supply chain
+
+  - key: infrastructure
+    name: Infrastructure
+    companies:
+      TCL:
+        name: Transurban Group
+        aliases: [Transurban, Linkt, WestConnex, CityLink, West Gate Tunnel, 495 Express Lanes]
+        operates_in: [Australia, United States, Canada]
+      ALX:
+        name: Atlas Arteria
+        aliases: [Atlas Arteria, APRR, Chicago Skyway, Dulles Greenway]
+        operates_in: [France, United States, Germany]
+      DBI:
+        name: Dalrymple Bay Infrastructure
+        aliases: [Dalrymple Bay Coal Terminal, DBCT, Hay Point]
+        operates_in: [Australia]
+      CWY:
+        name: Cleanaway Waste Management
+        aliases: [Cleanaway]
+        operates_in: [Australia]
+    themes:
+      - NSW toll review
+      - Sydney toll relief
+      - Melbourne toll road
+      - Brisbane toll road
+      - toll road traffic Australia
+      - Virginia express lanes
+      - French motorway tax
+      - France autoroute toll increase
+      - metallurgical coal price
+      - Queensland coal exports
+      - Queensland coal royalties
+      - coal terminal expansion Queensland
+      - waste levy
+      - landfill approval Australia
+      - container deposit scheme
+      - PFAS contamination Australia
+      - Australian 10 year bond yield
+
+watch:
+  - name: ASX announcements
+    type: asx                 # every ASX announcement from the tickers above
+  - name: AGEM Index (monthly)
+    type: agem
+    url: https://agemindex.com/
+    tickers: [ALL, LNW]
+  - name: The Lott, Real Winners
+    url: https://www.thelott.com/real-winners
+    tickers: [TLC, JIN]
+  - name: Liquor & Gaming NSW
+    url: https://www.liquorandgaming.nsw.gov.au/news-and-media
+    tickers: [ALL, LNW, SGR, TAH, TLC]
+  - name: NSW Independent Casino Commission
+    url: https://www.nicc.nsw.gov.au/
+    tickers: [SGR]
+  - name: Victorian Gambling and Casino Control Commission
+    url: https://www.vgccc.vic.gov.au/
+    tickers: [TAH, TLC, ALL, LNW]
+  - name: NZ Gambling Commission
+    url: https://www.gamblingcommission.govt.nz/
+    tickers: [SKC]
+  - name: BITRE domestic airline activity
+    url: https://www.bitre.gov.au/publications/ongoing/domestic_airline_activity-monthly_publications
+    tickers: [QAN, VGN]
+  - name: ABS overseas arrivals and departures
+    url: https://www.abs.gov.au/statistics/industry/tourism-and-transport/overseas-arrivals-and-departures-australia/latest-release
+    tickers: [FLT, QAN]
+  - name: Queensland Competition Authority
+    url: https://www.qca.org.au/news/
+    tickers: [AZJ, DBI]
+  - name: Dalrymple Bay Coal Terminal
+    url: https://dbct.com.au/
+    tickers: [DBI]
+
+blocked:
+  # matched against the outlet name and the website address
+  - kalkine
+  - traders union
+  - tradersunion
+  - tradingview
+  - yahoo
+  - gurufocus
+  - binance
+  - forex.com
+  - marketscreener
+  - simply wall st
+  - simplywall.st
+  - ad hoc news
+  - ad-hoc-news
+  - marketbeat
+  - investing.com
+  - stocktitan
+  - tipranks
+  - zacks
+  - seeking alpha
+  - motley fool
+  - fool.com
+  - ownedcore
+  - ssbcrack
+  - wisevoter
+  - stockhead
+  - market index
+  - marketindex
+  - the market herald
+  - proactive
+  - ainvest
+  - benzinga
+  - insider monkey
+  - stockstory
+  - sharecafe
+  - rask
+  - finimize
+  - moomoo
+  - webull
+  - ticker report
+  - defense world
+  - thelott.com
+  - independent.co.uk/games
+  - racenet
