@@ -48,14 +48,6 @@ groups:
         name: Jumbo Interactive
         aliases: [Jumbo Interactive, Oz Lotteries]
         operates_in: [Australia, United Kingdom, Canada]
-      SGR:
-        name: Star Entertainment
-        aliases: [Star Entertainment, The Star Sydney, The Star Gold Coast, Queen's Wharf]
-        operates_in: [Australia]
-      SKC:
-        name: SkyCity Entertainment
-        aliases: [SkyCity, Sky City]
-        operates_in: [New Zealand, Australia]
     themes:
       - poker machine reform NSW
       - gaming machine tax
@@ -69,11 +61,10 @@ groups:
       - Oz Lotto jackpot
       - Keno licence
       - lottery licence Australia
-      - casino AUSTRAC
-      - Independent Casino Commission
-      - Queensland casino regulator
-      - New Zealand online casino licence
-      - New Zealand gambling law
+      - NSW club gaming machine profits
+      - Northern Territory Racing Commission
+      - tribal gaming revenue
+      - charity lottery Australia
       - Nevada gaming win
       - Las Vegas Strip visitation
       - US iGaming legalisation
@@ -116,13 +107,17 @@ groups:
       - Australians travelling overseas
       - international tourism arrivals Australia
       - corporate travel demand
-      - Australian dollar travel
+      - Project Sunrise Qantas
+      - sustainable aviation fuel Australia
+      - Boeing delivery delays
       - Queensland coal rail
       - QCA access undertaking
       - Bowen Basin coal mine
       - grain harvest rail freight
       - US consumer staples volumes
       - pallet supply chain
+      - lumber prices
+      - Hunter Valley coal chain
 
   - key: infrastructure
     name: Infrastructure
@@ -141,7 +136,7 @@ groups:
         operates_in: [Australia]
       CWY:
         name: Cleanaway Waste Management
-        aliases: [Cleanaway]
+        aliases: [Cleanaway, Daniels Health]
         operates_in: [Australia]
     themes:
       - NSW toll review
@@ -161,6 +156,9 @@ groups:
       - container deposit scheme
       - PFAS contamination Australia
       - Australian 10 year bond yield
+      - monthly CPI Australia
+      - energy from waste Australia
+      - Safeguard Mechanism emissions
 
 watch:
   - name: ASX announcements
@@ -174,22 +172,25 @@ watch:
     tickers: [TLC, JIN]
   - name: Liquor & Gaming NSW
     url: https://www.liquorandgaming.nsw.gov.au/news-and-media
-    tickers: [ALL, LNW, SGR, TAH, TLC]
-  - name: NSW Independent Casino Commission
-    url: https://www.nicc.nsw.gov.au/
-    tickers: [SGR]
+    tickers: [ALL, LNW, TAH, TLC]
   - name: Victorian Gambling and Casino Control Commission
     url: https://www.vgccc.vic.gov.au/
     tickers: [TAH, TLC, ALL, LNW]
-  - name: NZ Gambling Commission
-    url: https://www.gamblingcommission.govt.nz/
-    tickers: [SKC]
+  - name: Nevada Gaming Control Board, monthly gaming win
+    url: https://www.gaming.nv.gov/about-us/gaming-revenue-information-gri/
+    tickers: [ALL, LNW]
   - name: BITRE domestic airline activity
     url: https://www.bitre.gov.au/publications/ongoing/domestic_airline_activity-monthly_publications
     tickers: [QAN, VGN]
+  - name: BITRE international airline activity
+    url: https://www.bitre.gov.au/publications/ongoing/international_airline_activity-monthly_publications
+    tickers: [QAN, FLT]
   - name: ABS overseas arrivals and departures
     url: https://www.abs.gov.au/statistics/industry/tourism-and-transport/overseas-arrivals-and-departures-australia/latest-release
     tickers: [FLT, QAN]
+  - name: ABS monthly CPI
+    url: https://www.abs.gov.au/statistics/economy/price-indexes-and-inflation/monthly-consumer-price-index-indicator/latest-release
+    tickers: [TCL]
   - name: Queensland Competition Authority
     url: https://www.qca.org.au/news/
     tickers: [AZJ, DBI]
@@ -239,6 +240,4 @@ blocked:
   - webull
   - ticker report
   - defense world
-  - thelott.com
   - independent.co.uk/games
-  - racenet

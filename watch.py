@@ -1,6 +1,8 @@
 """Primary sources checked every morning: ASX announcements, the AGEM index and watched web pages."""
 import datetime as dt
 import hashlib
+import html
+import re
 
 import requests
 import trafilatura
@@ -12,7 +14,8 @@ ASX_PDF = "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?displ
 AGEM_API = "https://agemindex.com/files/home.php"
 AGEM_TEXT = "https://agemindex.com/agem/home"
 MIN_LINE = 40          # shorter lines are menus and buttons, not content
-MAX_LINES_KEPT = 400
+MAX_LINES_KEPT = 1500
+YEAR = re.compile(r"\b20[2-3]\d\b")
 
 
 def asx_announcements(tickers: list[str], since: dt.datetime) -> tuple[list[dict], list[str]]:
@@ -83,16 +86,23 @@ def page_changes(site: dict, state: dict) -> dict | None:
     r = requests.get(url, headers=UA, timeout=25)
     r.raise_for_status()
     text = trafilatura.extract(r.text, include_tables=True, favor_recall=True) or ""
-    lines = list(dict.fromkeys(l.strip() for l in text.splitlines() if len(l.strip()) >= MIN_LINE))
+    lines = [l.strip() for l in text.splitlines() if len(l.strip()) >= MIN_LINE]
+    # Data pages often only add a new dated download link ("GRI Oct 2026"), so count those too.
+    for raw in re.findall(r"<a\b[^>]*>(.*?)</a>", r.text, re.S):
+        label = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", raw))).strip()
+        if YEAR.search(label) and 6 <= len(label) <= 200:
+            lines.append(f"New link: {label}")
+    lines = list(dict.fromkeys(lines))
     pages = state.setdefault("pages", {})
     before = pages.get(url)
     pages[url] = {
         "hash": hashlib.sha256("\n".join(lines).encode()).hexdigest(),
         "lines": lines[:MAX_LINES_KEPT],
         "checked": dt.datetime.now(dt.timezone.utc).isoformat(),
+        "v": 2,
     }
-    if before is None:
-        return None          # first visit: nothing to compare with yet
+    if before is None or before.get("v") != 2 or len(lines) > MAX_LINES_KEPT:
+        return None          # first visit (or page too big to compare safely): nothing to compare yet
     if before["hash"] == pages[url]["hash"]:
         return None
     old = set(before["lines"])
