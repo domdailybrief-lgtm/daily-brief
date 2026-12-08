@@ -40,6 +40,9 @@ topics:
       iGPS, 48forty, IFCO, Loscam, LPR, Kamps, Millwood, PalletOne), big customers
       (consumer staples, grocery, retailers) and what current or former CHEP staff say.
 
+    # if Claude is unavailable, only posts naming one of these are kept
+    must_mention: [CHEP, Brambles, pallet, pallets, whitewood, lumber, PECO, iGPS, 48forty, Loscam]
+
     company_pages:
       - {name: Brambles, slug: brambles}
       - {name: CHEP, slug: chep}

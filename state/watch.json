@@ -2,11 +2,13 @@
  "agem_month": "2026-11-01",
  "pages": {
   "https://www.liquorandgaming.nsw.gov.au/news-and-media": {
-   "hash": "84a397708acd9a016382a5cdbb8feb2648377ccd0ab2e9e3777156dc0fe1599e",
+   "hash": "9132cbc4626256933e928efd276b885f3fb1562fbb0d639f823c50f0f553d935",
    "lines": [
     "Subscribe to the monthly Hospitality and Racing NSW newsletter to stay updated on the latest industry news.",
     "For media enquiries, please conact media@liquorandgaming.nsw.gov.au",
     "For more information about liquor and gaming regulation, training and policy in NSW see Liquor & Gaming NSW.",
+    "ILGA issues five-year bans after patron death and serious compliance failures",
+    "Investigations into the death of an intoxicated patron at the Club Hotel in Glen Innes and compliance failures at other New England venues have resulted in separate five-year bans for the hotel's former approved manager and licensee.",
     "$6.6 million infrastructure boost for local communities",
     "Thirty-five community projects across NSW will share in $6.6 million through the latest round of the NSW Government's Infrastructure Grants program, supporting new and upgraded facilities that strengthen local communities.",
     "Release of the revised Facial Recognition Technology Code (November 2026)",
@@ -25,14 +27,12 @@
     "The Minns Labor Government has committed an extra $10 million to the Greyhound Capital Grants Program to ensure greyhound racetracks across the state meet minimum track standards to support animal welfare and safety.",
     "David Harris MP announces retirement at 2027 state election",
     "Today I announce that I will not re-contest my seat of Wyong at the upcoming New South Wales State Election on 13 March 2027.",
-    "A reminder to comply with statutory notices and gambling inducement restrictions",
-    "As the peak spring racing period begins, Liquor & Gaming NSW (L&GNSW) reminds all licensed Betting Service Providers (BSPs) of their obligations under section 33H of the Betting and Racing Act 1998 (BRA Act). This follows concerns about compliance with statutory notices and gambling advertising requirements.",
     "New link: Release of the revised Facial Recognition Technology Code (November 2026)",
     "New link: Queanbeyan to host final Hospitality and Racing Regulatory Roadshow of 2026",
     "New link: Hospitality and Racing Newsletter November 2026",
     "New link: David Harris MP announces retirement at 2027 state election"
    ],
-   "checked": "2026-12-07T21:29:34.977878+00:00",
+   "checked": "2026-12-08T10:30:05.468646+00:00",
    "v": 2
   },
   "https://www.nicc.nsw.gov.au/": {
@@ -61,7 +61,7 @@
     "Sign up below to receive our monthly newsletter directly to your inbox. You can also read previous issues of our Industry News.",
     "New link: Strategy 2029"
    ],
-   "checked": "2026-12-07T21:29:35.612728+00:00",
+   "checked": "2026-12-08T10:30:05.910368+00:00",
    "v": 2
   },
   "https://www.abs.gov.au/statistics/industry/tourism-and-transport/overseas-arrivals-and-departures-australia/latest-release": {
@@ -78,7 +78,7 @@
     "New link: Overseas arrivals and departures, Australia - 2025-26 financial year",
     "New link: Overseas Arrivals and Departures, Australia methodology, September 2026"
    ],
-   "checked": "2026-12-07T21:30:26.770409+00:00",
+   "checked": "2026-12-08T10:30:57.353656+00:00",
    "v": 2
   },
   "https://www.qca.org.au/news/": {
@@ -119,7 +119,7 @@
     "New link: Inflation forecasting review 2021",
     "New link: Rate of return review 2021"
    ],
-   "checked": "2026-12-07T21:30:29.752247+00:00",
+   "checked": "2026-12-08T10:31:00.444824+00:00",
    "v": 2
   },
   "https://dbct.com.au/": {
@@ -131,7 +131,7 @@
     "We believe our people are our greatest strength. By fostering a culture of accountability, innovation and continuous improvement, we empower our teams to perform at their best and return home safely every day.",
     "As we look to the future, DBCT P/L remains committed to sustainable growth, responsible operations, and creating long-term value for our stakeholders."
    ],
-   "checked": "2026-12-07T21:30:30.396684+00:00",
+   "checked": "2026-12-08T10:31:00.891263+00:00",
    "v": 2
   },
   "https://www.gaming.nv.gov/about-us/gaming-revenue-information-gri/": {
@@ -519,7 +519,7 @@
     "New link: GRI Feb 2020",
     "New link: GRI Jan 2020"
    ],
-   "checked": "2026-12-07T21:29:35.934485+00:00",
+   "checked": "2026-12-08T10:30:06.168063+00:00",
    "v": 2
   },
   "https://www.abs.gov.au/statistics/economy/price-indexes-and-inflation/monthly-consumer-price-index-indicator/latest-release": {
@@ -596,7 +596,7 @@
     "New link: ABS announces the Monthly CPI to start in November 2025",
     "New link: Original publication date29 October 2025 Evolving Australia's Consumer Price Index View article"
    ],
-   "checked": "2026-12-07T21:30:27.090081+00:00",
+   "checked": "2026-12-08T10:30:57.746420+00:00",
    "v": 2
   }
  }
