@@ -38,12 +38,12 @@ def save(name: str, data) -> None:
     (STATE / name).write_text(json.dumps(data, indent=1), encoding="utf-8")
 
 
-def send_email(subject: str, page: str) -> None:
+def send_email(subject: str, page: str, sender_name: str = "Daily Brief") -> None:
     sender = os.environ["GMAIL_ADDRESS"].strip()
     to = [a.strip() for a in os.environ["BRIEF_TO"].split(",") if a.strip()]
     msg = MIMEMultipart("alternative")
     msg["Subject"] = subject
-    msg["From"] = f"Daily Brief <{sender}>"
+    msg["From"] = f"{sender_name} <{sender}>"
     msg["To"] = ", ".join(to)
     msg.attach(MIMEText("Your email app needs HTML to show this brief.", "plain", "utf-8"))
     msg.attach(MIMEText(page, "html", "utf-8"))

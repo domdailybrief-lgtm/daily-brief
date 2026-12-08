@@ -1,0 +1,121 @@
+# ============================================================
+# INDUSTRY EMAIL: LinkedIn posts, trade blogs and websites
+# ============================================================
+# A second email, sent each morning after the Daily Brief.
+# Edit on github.com exactly like coverage.yml (pencil icon, spaces
+# never tabs, "Commit changes"). If you break the format, the email still
+# sends using yesterday's version and says which line is wrong.
+#
+# Each topic below gets its own section. To add a stock later, copy the
+# whole Brambles block (from "- key:" down) and change it.
+#
+#   company_pages     LinkedIn company pages. The slug is the part of the
+#                     page address after /company/, for example
+#                     linkedin.com/company/chep  ->  chep
+#                     Every new post from these pages is included.
+#   linkedin_searches words to look for in anyone's public LinkedIn posts.
+#                     The post does not need to name the company.
+#                     Claude keeps only the useful ones.
+#   news_searches     the same, but for news websites
+#   feeds             trade blogs and news sites with a feed (RSS). If
+#                     "only_if" is given, an item must mention one of those
+#                     words to count.
+#   pages             websites without a feed: anything new since
+#                     yesterday is reported
+# ============================================================
+
+settings:
+  posts_per_section: 12        # most posts or stories shown in each part of a topic
+  max_post_age_days: 3         # ignore posts older than this
+
+topics:
+  - key: bxb
+    name: Brambles (CHEP)
+    ticker: BXB
+    focus: >
+      Brambles runs CHEP, the world's largest pallet pooling business (blue pallets),
+      mainly in the US and Europe. What matters: pallet volumes and pricing, lumber
+      and whitewood pallet prices, pallet repair and collection costs, pallet loss
+      and asset efficiency, transport costs for moving pallets, competitors (PECO,
+      iGPS, 48forty, IFCO, Loscam, LPR, Kamps, Millwood, PalletOne), big customers
+      (consumer staples, grocery, retailers) and what current or former CHEP staff say.
+
+    # if Claude is unavailable, only posts naming one of these are kept
+    must_mention: [CHEP, Brambles, pallet, pallets, whitewood, lumber, PECO, iGPS, 48forty, Loscam]
+
+    company_pages:
+      - {name: Brambles, slug: brambles}
+      - {name: CHEP, slug: chep}
+      - {name: iGPS, slug: igps}
+      - {name: 48forty Solutions, slug: 48forty}
+      - {name: IFCO, slug: ifco-systems}
+      - {name: Rehrig Pacific, slug: rehrig-pacific-company}
+      - {name: PalletOne, slug: palletone-inc}
+      - {name: Kamps Pallets, slug: kamps-pallets}
+      - {name: Millwood, slug: millwood-inc}
+      - {name: PLA (Pallet Logistics of America), slug: pallet-logistics-of-america}
+      - {name: Symbia Logistics, slug: symbia-logistics}
+      - {name: Woodpack Global, slug: woodpackglobal}
+      - {name: Pallet Enterprise, slug: pallet-enterprise}
+
+    linkedin_searches:
+      - CHEP pallet
+      - CHEP pallets
+      - Brambles CHEP
+      - "\"former CHEP\" OR \"ex CHEP\" OR \"years at CHEP\""
+      - pallet pooling
+      - pallet repair
+      - whitewood pallet
+      - pallet prices
+      - pallet shortage
+      - pallet recycling
+      - lumber pallet
+      - PECO pallet
+      - iGPS pallet
+      - plastic pallet
+      - pallet freight rates
+
+    news_searches:
+      - CHEP pallets
+      - pallet pooling
+      - pallet industry
+      - whitewood pallet
+      - pallet recycling
+      - pallet prices
+      - PECO Pallet
+      - iGPS pallets
+      - 48forty
+      - Loscam
+
+    feeds:
+      - name: Pallet Enterprise
+        url: https://www.palletenterprise.com/rss
+      - name: DAT freight rates blog
+        url: https://www.dat.com/blog/feed
+      - name: DC Velocity
+        url: https://www.dcvelocity.com/rss
+        only_if: [pallet, CHEP, Brambles, reusable packaging, returnable]
+      - name: Supply Chain Dive
+        url: https://www.supplychaindive.com/feeds/news/
+        only_if: [pallet, CHEP, Brambles, reusable packaging, returnable, lumber]
+      - name: FreightWaves
+        url: https://www.freightwaves.com/news/feed
+        only_if: [pallet, CHEP, lumber]
+
+    pages:
+      - name: Brambles news
+        url: https://www.brambles.com/news
+
+blocked:
+  # outlets never included (matched against outlet name and address)
+  - kalkine
+  - yahoo
+  - marketbeat
+  - simply wall st
+  - motley fool
+  - globenewswire
+  - openpr
+  - einpresswire
+  - marketsandmarkets
+  - market research
+  - verified market
