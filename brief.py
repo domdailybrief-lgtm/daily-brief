@@ -64,6 +64,39 @@ def friendly(error: str) -> str:
     return error
 
 
+WHAT_WAS_LOST = {
+    "screening": "{name} stories were picked by company name instead of by Claude",
+    "summaries": "{name} stories have no summaries",
+    "updated websites": "website updates show raw new text instead of a summary",
+    "AGEM comparison": "the AGEM table has no written comparison",
+    "top stories": "the top 5 was picked by how many outlets covered each story",
+}
+
+
+def problem_notice(errors: list[tuple[str, str]]) -> str:
+    """One plain sentence per failed step: what is missing from today's email, and why."""
+    parts = []
+    for label, reason in errors:
+        step, _, name = label.partition(" ")
+        key = label if label in WHAT_WAS_LOST else step
+        lost = WHAT_WAS_LOST.get(key, label).format(name=name)
+        parts.append(f"{lost[0].upper()}{lost[1:]} ({friendly(reason)}).")
+    return "Claude had a problem with part of today's brief. " + " ".join(parts)
+
+
+def backup_top(sections: list[dict], n: int) -> list[dict]:
+    """If Claude's top 5 fails, use the stories most outlets covered, with their key implication."""
+    pool = [
+        (len(s["also"]), f"{sec['key']}-{i}", s)
+        for sec in sections for i, s in enumerate(sec["stories"])
+    ]
+    pool.sort(key=lambda x: x[0], reverse=True)
+    return [
+        {"ref": ref, "line": s.get("implication") or s["source"], "story": s}
+        for _, ref, s in pool[:n]
+    ]
+
+
 def main() -> int:
     p = argparse.ArgumentParser()
     p.add_argument("--force", action="store_true")
@@ -150,6 +183,8 @@ def main() -> int:
         })
 
     top = ai.top_stories(budget, sections, config.TOP_STORIES) if use_ai else []
+    if use_ai and not top:
+        top = backup_top(sections, config.TOP_STORIES)
 
     # ---- email ----
     budget.commit()
@@ -157,11 +192,8 @@ def main() -> int:
     if coverage_problem:
         notices.append(coverage_problem)
     if budget.errors:
-        notices.append(
-            "Claude could not write summaries today: " + " ".join(friendly(e) for e in budget.errors)
-            + " The stories below were picked without AI, by company name."
-        )
-    elif budget.skipped:
+        notices.append(problem_notice(budget.errors))
+    if budget.skipped:
         notices.append(
             f"Some summaries were skipped to stay inside the US${budget.monthly_usd:.2f} monthly AI budget "
             f"({', '.join(budget.skipped)})."

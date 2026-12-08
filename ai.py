@@ -5,7 +5,7 @@ import os
 from typing import Literal
 
 import anthropic
-from pydantic import BaseModel
+from pydantic import BaseModel, ValidationError
 
 import config
 
@@ -27,9 +27,12 @@ class Budget:
         self.spent_today = 0.0
         days_in_month = calendar.monthrange(today.year, today.month)[1]
         days_left = days_in_month - today.day + 1
-        self.allowance = max(0.0, (monthly_usd - costs.get(self.month, 0.0)) / days_left)
+        left = max(0.0, monthly_usd - costs.get(self.month, 0.0))
+        # A day may use up to 3x its even share (calls are checked against their worst case,
+        # which is far above what they really cost), but never more than what is left this month.
+        self.allowance = min(left, 3 * left / days_left)
         self.skipped: list[str] = []     # skipped to stay in budget
-        self.errors: list[str] = []      # calls that failed
+        self.errors: list[tuple[str, str]] = []   # (step, reason) for calls that failed
 
     @staticmethod
     def cost(tokens_in: int, tokens_out: int) -> float:
@@ -65,36 +68,49 @@ def client():
 
 
 def _ask(budget: Budget, label: str, prompt: str, schema, max_out: int):
-    """One structured call. Returns the parsed result, or None if skipped or failed."""
-    if not budget.can_afford(len(prompt), max_out):
-        print(f"  $ skipped {label}: over today's budget")
-        budget.skipped.append(label)
-        return None
-    try:
-        resp = client().messages.parse(
-            model=config.MODEL,
-            max_tokens=max_out,
-            output_config={"effort": "low"},
-            messages=[{"role": "user", "content": prompt}],
-            output_format=schema,
-        )
-    except RuntimeError as exc:
-        reason = str(exc)
-    except anthropic.APIStatusError as exc:
-        reason = f"Anthropic said {exc.status_code}: {exc.message}"
-    except anthropic.APIConnectionError:
-        reason = "could not reach Anthropic"
-    except Exception as exc:   # never let one call stop the brief
-        reason = f"{type(exc).__name__}: {exc}"
-    else:
-        budget.record(resp.usage)
-        print(f"  $ {label}: {resp.usage.input_tokens} in, {resp.usage.output_tokens} out")
-        if resp.stop_reason == "end_turn" and resp.parsed_output is not None:
-            return resp.parsed_output
-        reason = f"the answer ended early ({resp.stop_reason})"
-    print(f"  ! {label} failed: {reason}")
-    if reason not in budget.errors:
-        budget.errors.append(reason)
+    """One structured call, retried once with double room if the answer gets cut off.
+    Returns the parsed result, or None if skipped or failed (the failure is noted, never raised)."""
+    reason = ""
+    for attempt in (1, 2):
+        if not budget.can_afford(len(prompt), max_out):
+            print(f"  $ skipped {label}: over today's budget")
+            budget.skipped.append(label)
+            return None
+        try:
+            resp = client().messages.parse(
+                model=config.MODEL,
+                max_tokens=max_out,
+                output_config={"effort": "low"},
+                messages=[{"role": "user", "content": prompt}],
+                output_format=schema,
+            )
+        except RuntimeError as exc:                  # missing key: retrying will not help
+            reason = str(exc)
+            break
+        except anthropic.APIStatusError as exc:
+            reason = f"Anthropic said {exc.status_code}: {exc.message}"
+            if exc.status_code in (400, 401, 403, 404):
+                break                                # bad key, no credit, wrong model: retrying will not help
+        except anthropic.APIConnectionError:
+            reason = "could not reach Anthropic"
+        except ValidationError:
+            # The JSON was cut off mid answer (Haiku's thinking shares the max_tokens room).
+            # The tokens were still billed, so count the worst case.
+            budget.spent_today += budget.cost(int(len(prompt) / 3.5) + 500, max_out)
+            reason = "the answer was cut off"
+            max_out *= 2
+        except Exception as exc:                     # never let one call stop the brief
+            reason = f"{type(exc).__name__}: {str(exc)[:200]}"
+        else:
+            budget.record(resp.usage)
+            print(f"  $ {label}: {resp.usage.input_tokens} in, {resp.usage.output_tokens} out")
+            if resp.stop_reason == "end_turn" and resp.parsed_output is not None:
+                return resp.parsed_output
+            reason = f"the answer ended early ({resp.stop_reason})"
+            if resp.stop_reason == "max_tokens":
+                max_out *= 2
+        print(f"  ! {label} attempt {attempt} failed: {reason}")
+    budget.errors.append((label, reason))
     return None
 
 
@@ -134,7 +150,7 @@ For each pick give the tickers it affects, from this list only: {', '.join(group
 
 Stories (id | headline | outlet | number of outlets covering it):
 {lines}"""
-    out = _ask(budget, f"screening {group['name']}", prompt, Picks, max_out=3000)
+    out = _ask(budget, f"screening {group['name']}", prompt, Picks, max_out=8000)
     if out is None:
         return None
     valid = set(group["companies"])
@@ -189,7 +205,7 @@ sentiment: positive, negative or neutral for those tickers.
 Only use facts from the text given. {STYLE}
 
 {chr(10).join(blocks)}"""
-    out = _ask(budget, f"summaries {group['name']}", prompt, Summaries, max_out=6000)
+    out = _ask(budget, f"summaries {group['name']}", prompt, Summaries, max_out=16000)
     if out is None:
         return False
     for item in out.items:
@@ -228,7 +244,7 @@ Otherwise write summary (at most 25 words, what was published) and implication (
 {STYLE}
 
 {chr(10).join(blocks)}"""
-    out = _ask(budget, "updated websites", prompt, SiteNotes, max_out=2500)
+    out = _ask(budget, "updated websites", prompt, SiteNotes, max_out=8000)
     if out is None:
         return
     for n in out.items:
@@ -250,7 +266,7 @@ def agem_note(budget: Budget, agem: dict) -> None:
 AGEM's own commentary: {agem['narrative'][:1500]}
 
 In at most 60 words, compare ALL and LNW share price performance with the AGEM Index for the month, and say what drove the gap (for example currency or a specific peer such as Konami). Use the numbers. {STYLE}"""
-    out = _ask(budget, "AGEM comparison", prompt, AgemNote, max_out=800)
+    out = _ask(budget, "AGEM comparison", prompt, AgemNote, max_out=4000)
     if out is not None:
         agem["comparison"] = out.comparison
 
@@ -280,7 +296,7 @@ For each give its ref and one line of at most 20 words on why it leads today. {S
 
 ref | tickers | headline | key implication
 {chr(10).join(lines)}"""
-    out = _ask(budget, "top stories", prompt, TopList, max_out=1500)
+    out = _ask(budget, "top stories", prompt, TopList, max_out=6000)
     if out is None:
         return []
     return [
