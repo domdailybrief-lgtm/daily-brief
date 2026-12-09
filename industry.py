@@ -290,6 +290,8 @@ class Note(BaseModel):
     id: int
     keep: bool
     takeaway: str
+    people: list[str]       # named people quoted or speaking, e.g. "Jane Smith, VP Supply Chain, Kimberly-Clark"
+    customers: list[str]    # named customers or partners of the industry's companies
 
 
 class Notes(BaseModel):
@@ -307,6 +309,7 @@ What matters: {topic.get('focus', '')}
 
 Pick up to {want} items, best first, that tell the analyst something about this industry: volumes, prices, costs, capacity, customers, competitors, people moves, or what people working in it are saying.
 Reject: market research report ads, job ads, generic marketing, motivational posts, unrelated uses of the same words (for example brambles the plant, warehouse racking, pallet jacks, product shipping deals), and anything about a different industry.
+Prefer items that quote or name real people (managers, executives, operators) or that name customers of the pallet companies, because the analyst wants people to contact.
 Never pick two items about the same thing. Picking fewer is better than picking weak items.
 
 Items (id | type | author or outlet | text):
@@ -332,6 +335,8 @@ What matters: {topic.get('focus', '')}
 For every item below give:
 keep: false only if it says nothing useful (holiday greetings, awareness days, generic recruiting or award fluff, website housekeeping). Posts by the covered company itself are kept unless they are pure fluff.
 takeaway: at most 25 words on what it means for the stock, naming the driver (volumes, pricing, lumber or repair costs, transport costs, competition, customers, people). Plain facts only, no hype.
+people: every named person who is quoted, speaks in, or wrote the item, as "Full name, job title, organisation", adding " (quoted)" or " (author)". Use only names that appear in the text. Leave out the covered company's own press office and anyone whose name is not given. Empty list if none.
+customers: every named customer, client, retailer, brand or partner that the item says uses or works with a pallet or logistics company (for example a grocer or consumer goods maker using CHEP), as "Customer name, how it is linked". Only what the text says. Empty list if none.
 Then key_takeaways: 3 to 6 bullet points, each at most 25 words, the most important read throughs for the stock today, most important first. Say "no material read" where that is the honest answer.
 Only use facts from the text given. {ai.STYLE}
 
@@ -341,9 +346,10 @@ Only use facts from the text given. {ai.STYLE}
         return None
     for note in out.notes:
         if 0 <= note.id < n:
-            items[note.id].update(keep=note.keep, takeaway=note.takeaway)
+            items[note.id].update(keep=note.keep, takeaway=note.takeaway, people=note.people, customers=note.customers)
         elif n <= note.id < n + len(changes):
-            changes[note.id - n].update(relevant=note.keep, summary=note.takeaway, implication="")
+            changes[note.id - n].update(relevant=note.keep, summary=note.takeaway, implication="",
+                                        people=note.people, customers=note.customers)
     return out.key_takeaways
 
 
@@ -361,6 +367,10 @@ def _item(s: dict) -> str:
     text = text if len(text) <= 320 else text[:317].rsplit(" ", 1)[0] + "..."
     label = "View post" if s["kind"] in ("company", "linkedin") else "Read"
     takeaway = _para("Takeaway.", s["takeaway"]) if s.get("takeaway") else ""
+    if s.get("people"):
+        takeaway += _para("People named.", "; ".join(s["people"]))
+    if s.get("customers"):
+        takeaway += _para("Customers named.", "; ".join(s["customers"]))
     return f"""
 <tr><td style="padding:12px 0;border-bottom:1px solid {LINE};">
   <div style="font-size:12px;color:{MUTED};">{_chip(s['who'], ACCENT, '#dbeafe')} {_when(s['published'])}</div>
@@ -380,6 +390,33 @@ def _part(title: str, rows: str) -> str:
     )
 
 
+def _contacts(sec: dict) -> str:
+    """One box listing every person and customer named in today's kept items, with a link to where they appeared."""
+    people, customers = {}, {}
+    for s in sec["company"] + sec["linkedin"] + sec["news"]:        # only items actually shown in the email
+        for name in s.get("people") or []:
+            people.setdefault(name, s["url"])
+        for name in s.get("customers") or []:
+            customers.setdefault(name, s["url"])
+    if not people and not customers:
+        return ""
+
+    def block(title: str, found: dict) -> str:
+        if not found:
+            return ""
+        lis = "".join(
+            f'<li style="margin:3px 0;">{html.escape(n)} (<a href="{html.escape(u)}" style="color:{ACCENT};">source</a>)</li>'
+            for n, u in found.items()
+        )
+        return (f'<div style="margin-top:8px;font-size:12px;font-weight:700;letter-spacing:1px;color:{MUTED};'
+                f'text-transform:uppercase;">{title}</div>'
+                f'<ul style="margin:4px 0 0;padding-left:18px;font-size:14px;line-height:1.5;color:{INK};">{lis}</ul>')
+
+    return (f'<tr><td style="height:10px;"></td></tr><tr><td style="padding:12px 16px;background:#f0fdf4;'
+            f'border:1px solid {LINE};border-radius:8px;">'
+            + block("People to talk to", people) + block("Customers named", customers) + "</td></tr>")
+
+
 def render(today: dt.date, sections: list[dict], notices: list[str], cost_line: str) -> tuple[str, str]:
     names = ", ".join(s["name"] for s in sections)
     subject = f"Industry Watch | {names} | {today.strftime('%a')} {today.day} {today.strftime('%b')}"
@@ -397,6 +434,7 @@ def render(today: dt.date, sections: list[dict], notices: list[str], cost_line: 
                 f'<div style="font-size:12px;font-weight:700;letter-spacing:1px;color:{MUTED};text-transform:uppercase;">Key takeaways</div>'
                 f'<ul style="margin:6px 0 0;padding-left:18px;font-size:14px;line-height:1.5;color:{INK};">{bullets}</ul></td></tr>'
             )
+        body += _contacts(sec)
         body += _part("Company LinkedIn posts", "".join(_item(s) for s in sec["company"]))
         body += _part("Other LinkedIn posts", "".join(_item(s) for s in sec["linkedin"]))
         body += _part("Trade blogs and news", "".join(_item(s) for s in sec["news"]))
@@ -493,8 +531,9 @@ def main() -> int:
             if s["kind"] == "linkedin" and s["url"].startswith("https://www.linkedin.com/") and opened < want:
                 opened += 1                         # each one is another LinkedIn request, so cap them
                 s["text"] = post_text(s["url"])
-            elif s["kind"] == "news" and not s.get("text"):
-                s["text"], _ = news._extract(s["url"])
+            elif s["kind"] in ("news", "feed") and len(s.get("text") or "") < 1200:
+                full, _ = news._extract(s["url"])       # quotes and customer names sit in the full article
+                s["text"] = full or s.get("text")
 
         changes = []
         for pg in topic.get("pages") or []:
