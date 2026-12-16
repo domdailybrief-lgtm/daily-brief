@@ -160,6 +160,44 @@ groups:
       - energy from waste Australia
       - Safeguard Mechanism emissions
 
+  - key: energy
+    name: Energy
+    companies:
+      APA:
+        name: APA Group
+        aliases: [APA Group, Eastern Gas Pipeline, Moomba Sydney Pipeline, Basslink]
+        operates_in: [Australia]
+      AGL:
+        name: AGL Energy
+        aliases: [AGL Energy, AGL, Loy Yang A, Bayswater power station]
+        operates_in: [Australia]
+      ORG:
+        name: Origin Energy
+        aliases: [Origin Energy, Eraring, Australia Pacific LNG, APLNG, Octopus Energy, Kraken Technologies]
+        operates_in: [Australia, United Kingdom]
+    themes:
+      - east coast gas supply shortfall
+      - gas reservation policy Australia
+      - AEMO gas statement of opportunities
+      - default market offer electricity
+      - Victorian default offer
+      - retail electricity prices Australia
+      - NEM wholesale electricity prices
+      - Eraring power station closure
+      - coal power station closure Australia
+      - capacity investment scheme tender
+      - big battery Australia
+      - rooftop solar Australia
+      - Australia Pacific LNG
+      - LNG spot price JKM
+      - Australian Energy Regulator pipeline
+      - gas pipeline tariff AER
+      - data centre electricity demand Australia
+      - Tomago aluminium smelter power
+      - Kraken Octopus Energy
+      - Origin Energy Markets
+      - Basslink interconnector
+
 watch:
   - name: ASX announcements
     type: asx                 # every ASX announcement from the tickers above
@@ -197,6 +235,9 @@ watch:
   - name: Dalrymple Bay Coal Terminal
     url: https://dbct.com.au/
     tickers: [DBI]
+  - name: AEMO news
+    url: https://aemo.com.au/news
+    tickers: [APA, AGL, ORG]
 
 blocked:
   # matched against the outlet name and the website address
