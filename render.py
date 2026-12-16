@@ -133,7 +133,8 @@ def render(today: dt.date, sections: list[dict], top: list[dict], watch: dict,
            cost_line: str, notices: list[str]) -> tuple[str, str]:
     total = sum(len(sec["stories"]) for sec in sections)
     date_text = f"{today.strftime('%A')} {today.day} {today.strftime('%B %Y')}"
-    subject = f"Daily Brief | Gaming, Transport, Infrastructure | {today.strftime('%a')} {today.day} {today.strftime('%b')}"
+    names = ", ".join(sec["name"] for sec in sections) or "Gaming, Transport, Infrastructure, Energy"
+    subject = f"Daily Brief | {names} | {today.strftime('%a')} {today.day} {today.strftime('%b')}"
 
     notice_html = "".join(
         f'<tr><td style="padding:10px 14px;background:#fef3c7;border-radius:6px;font-size:13px;color:#92400e;">{escape(n)}</td></tr>'
