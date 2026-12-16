@@ -309,7 +309,8 @@ What matters: {topic.get('focus', '')}
 
 Pick up to {want} items, best first, that tell the analyst something about this industry: volumes, prices, costs, capacity, customers, competitors, people moves, or what people working in it are saying.
 Reject: market research report ads, job ads, generic marketing, motivational posts, unrelated uses of the same words (for example brambles the plant, warehouse racking, pallet jacks, product shipping deals), and anything about a different industry.
-Prefer items that quote or name real people (managers, executives, operators) or that name customers of the pallet companies, because the analyst wants people to contact.
+The company names in the focus text are only examples. There are thousands of pallet makers, repairers, recyclers, lumber and cant suppliers, pooling and rental firms, freight and warehouse operators and customers, so judge every item on what it says, never on whether the company is on a list.
+The analyst's main goal is finding NEW people to speak to. Rank highest: posts by individuals (owners, plant managers, sales and operations staff, self-employed or former industry people, consultants, brokers) talking from experience about pallet capacity, repairs, availability, lead times, prices, lumber costs, demand or customers, and articles or blogs that quote a named person. Rank company marketing and press releases lower, unless they carry numbers or name customers.
 Never pick two items about the same thing. Picking fewer is better than picking weak items.
 
 Items (id | type | author or outlet | text):
@@ -325,7 +326,10 @@ def write_notes(budget, topic: dict, items: list[dict], changes: list[dict]) -> 
     blocks = []
     for i, s in enumerate(items):
         body = s.get("text") or "(Only the opening line is available. Do not invent details.)"
-        blocks.append(f"### Item {i} ({s['kind']}, {s['who']})\nHeadline: {s['title'][:300]}\n{body[:2500]}")
+        author = ""
+        if s["kind"] == "linkedin" and "/posts/" in (s.get("url") or ""):
+            author = f"\nPost written by an individual; the name in the post address is: {post_author(s['url'])}"
+        blocks.append(f"### Item {i} ({s['kind']}, {s['who']})\nHeadline: {s['title'][:300]}{author}\n{body[:2500]}")
     n = len(items)
     for j, c in enumerate(changes):
         blocks.append(f"### Item {n + j} (website update, {c['name']})\n" + "\n".join(f"- {l}" for l in c["new_lines"]))
@@ -335,7 +339,7 @@ What matters: {topic.get('focus', '')}
 For every item below give:
 keep: false only if it says nothing useful (holiday greetings, awareness days, generic recruiting or award fluff, website housekeeping). Posts by the covered company itself are kept unless they are pure fluff.
 takeaway: at most 25 words on what it means for the stock, naming the driver (volumes, pricing, lumber or repair costs, transport costs, competition, customers, people). Plain facts only, no hype.
-people: every named person who is quoted, speaks in, or wrote the item, as "Full name, job title, organisation", adding " (quoted)" or " (author)". Use only names that appear in the text. Leave out the covered company's own press office and anyone whose name is not given. Empty list if none.
+people: every named person who is quoted, speaks in, or wrote the item, as "Full name, job title, organisation", adding " (quoted)" or " (author)". For a LinkedIn post written by an individual, list that person as "(author)" using the name in the post address or text, adding their job and organisation only if the post says them (for example "self-employed" or "former CHEP"). Use only names that appear in the text. Leave out press offices and anyone whose name is not given. Empty list if none.
 customers: every named customer, client, retailer, brand or partner that the item says uses or works with a pallet or logistics company (for example a grocer or consumer goods maker using CHEP), as "Customer name, how it is linked". Only what the text says. Empty list if none.
 Then key_takeaways: 3 to 6 bullet points, each at most 25 words, the most important read throughs for the stock today, most important first. Say "no material read" where that is the honest answer.
 Only use facts from the text given. {ai.STYLE}
@@ -414,7 +418,7 @@ def _contacts(sec: dict) -> str:
 
     return (f'<tr><td style="height:10px;"></td></tr><tr><td style="padding:12px 16px;background:#f0fdf4;'
             f'border:1px solid {LINE};border-radius:8px;">'
-            + block("People to talk to", people) + block("Customers named", customers) + "</td></tr>")
+            + block("People to talk to (quoted or posting)", people) + block("Customers named", customers) + "</td></tr>")
 
 
 def render(today: dt.date, sections: list[dict], notices: list[str], cost_line: str) -> tuple[str, str]:
