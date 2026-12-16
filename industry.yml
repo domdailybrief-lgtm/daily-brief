@@ -35,14 +35,23 @@ topics:
     focus: >
       Brambles runs CHEP, the world's largest pallet pooling business (blue pallets),
       mainly in the US and Europe. What matters: pallet volumes and pricing, lumber
-      and whitewood pallet prices, pallet repair and collection costs, pallet loss
-      and asset efficiency, transport costs for moving pallets, competitors (PECO,
-      iGPS, 48forty, IFCO, Loscam, LPR, Kamps, Millwood, PalletOne), big customers
-      (consumer staples, grocery, retailers) and what current or former CHEP staff say.
+      and whitewood pallet prices, pallet repair and collection costs and capacity,
+      pallet availability and lead times, pallet loss and asset efficiency, transport
+      costs for moving pallets, competitors, big customers (consumer staples, grocery,
+      retailers) and what people who work or worked in the industry say. Companies
+      named anywhere in this file (PECO, iGPS, 48forty, IFCO, Loscam, LPR, Kamps,
+      Millwood, PalletOne and so on) are only EXAMPLES. Any pallet manufacturer,
+      repairer, recycler, lumber or cant supplier, pooler, 3PL or customer counts.
+      The aim is to find new people to speak to: individuals who post or are quoted
+      about pallets, including owners, plant staff, self-employed operators, brokers,
+      consultants and former industry staff, whatever company they are from.
 
     # if Claude is unavailable, only posts naming one of these are kept
     must_mention: [CHEP, Brambles, pallet, pallets, whitewood, lumber, PECO, iGPS, 48forty, Loscam]
 
+    # company_pages: LinkedIn pages always read in full. This is a starter list, NOT a
+    # limit. Everything under linkedin_searches / news_searches below looks at
+    # anyone's public posts, whatever company they work for.
     company_pages:
       - {name: Brambles, slug: brambles}
       - {name: CHEP, slug: chep}
@@ -74,6 +83,23 @@ topics:
       - iGPS pallet
       - plastic pallet
       - pallet freight rates
+      # individuals talking from experience, any company (or none)
+      - pallet repair capacity
+      - pallet availability
+      - pallet lead times
+      - pallet demand
+      - pallet prices up OR down
+      - pallet shortage OR surplus
+      - '"pallet plant" OR "pallet yard" OR "pallet shop"'
+      - '"pallet manufacturer" OR "pallet supplier" OR "pallet company"'
+      - pallet cants OR "cant stock" OR "pallet lumber"
+      - pallet orders slowing OR picking up
+      - heat treated pallets
+      - '"pallet recycler" OR "pallet recycling company"'
+      - '"pallet broker" OR "pallet consultant" OR "pallet sourcing"'
+      - '"I own a pallet" OR "my pallet company" OR "our pallet plant"'
+      - '"pallet pool" OR "pallet pooling" customers'
+      - grocery pallets retailer pallet program
 
     news_searches:
       - CHEP pallets
@@ -86,6 +112,12 @@ topics:
       - iGPS pallets
       - 48forty
       - Loscam
+      # articles and blogs that quote a named person
+      - pallet company owner said
+      - pallet manufacturer president said
+      - pallet prices lumber costs said
+      - pallet repair capacity said
+      - pallet shortage customers said
 
     feeds:
       - name: Pallet Enterprise
