@@ -2,11 +2,15 @@
  "agem_month": "2026-11-01",
  "pages": {
   "https://www.liquorandgaming.nsw.gov.au/news-and-media": {
-   "hash": "7adbe9c2fd1bb68b06ce315f162550271c7e6ce2fd6e1588dddaa4242647c81b",
+   "hash": "91536882ef4f9c774dde3e5816b2c451e363fe63d00f3cc73ac4221021c5f87b",
    "lines": [
     "Subscribe to the monthly Hospitality and Racing NSW newsletter to stay updated on the latest industry news.",
     "For media enquiries, please conact media@liquorandgaming.nsw.gov.au",
     "For more information about liquor and gaming regulation, training and policy in NSW see Liquor & Gaming NSW.",
+    "Liquor & Gaming NSW LinkedIn is now live!",
+    "The Liquor & Gaming NSW LinkedIn page has officially launched and will be your source for the latest updates, insights and information from the regulator for NSW's liquor, gaming, wagering and racing sectors.",
+    "Hospitality Concierge connects with regional venues across Snowy Valleys and Riverina",
+    "The Liquor & Gaming NSW (L&GNSW) free Hospitality Concierge has wrapped up its final regional outreach tour for 2026, bringing face-to-face support and practical advice to hospitality businesses across the Snowy Valleys and Riverina.",
     "New board members appointed to liquor and gaming regulator",
     "The NSW Government has appointed three new members to the board of the NSW Independent Liquor and Gaming Authority (ILGA) following a public expression of interest process.",
     "Appointments to Key Racing Industry Bodies",
@@ -23,16 +27,10 @@
     "A revised version of the Facial Recognition Technology (FRT) Code of Practice (the Code) has been published.",
     "Venues urged to strengthen ID checks as Schoolies celebrations begin",
     "Liquor & Gaming NSW (L&GNSW) is reminding licensed venues across NSW to strengthen age verification practices ahead of the Schoolies period, with inspectors set to visit popular holiday destinations including Byron Bay.",
-    "Queanbeyan to host final Hospitality and Racing Regulatory Roadshow of 2026",
-    "Hospitality industry representatives from across Southern NSW are invited to attend the final Hospitality and Racing Regulatory Roadshow for 2026 in Queanbeyan next Tuesday, 24 November.",
-    "Hospitality and Racing Newsletter November 2026",
-    "Read the latest updates with key announcements, regulatory updates and information relevant to industry and stakeholders to stay informed.",
     "New link: Special event extended trading - new events added for 2027",
-    "New link: Release of the revised Facial Recognition Technology Code (November 2026)",
-    "New link: Queanbeyan to host final Hospitality and Racing Regulatory Roadshow of 2026",
-    "New link: Hospitality and Racing Newsletter November 2026"
+    "New link: Release of the revised Facial Recognition Technology Code (November 2026)"
    ],
-   "checked": "2026-12-20T21:20:17.167627+00:00",
+   "checked": "2026-12-21T21:09:09.246541+00:00",
    "v": 2
   },
   "https://www.nicc.nsw.gov.au/": {
@@ -61,7 +59,7 @@
     "Sign up below to receive our monthly newsletter directly to your inbox. You can also read previous issues of our Industry News.",
     "New link: Strategy 2029"
    ],
-   "checked": "2026-12-20T21:20:17.520502+00:00",
+   "checked": "2026-12-21T21:09:09.588259+00:00",
    "v": 2
   },
   "https://www.abs.gov.au/statistics/industry/tourism-and-transport/overseas-arrivals-and-departures-australia/latest-release": {
@@ -78,7 +76,7 @@
     "New link: Overseas arrivals and departures, Australia - 2025-26 financial year",
     "New link: Overseas Arrivals and Departures, Australia methodology, October 2026"
    ],
-   "checked": "2026-12-20T21:21:08.888470+00:00",
+   "checked": "2026-12-21T21:10:00.536144+00:00",
    "v": 2
   },
   "https://www.qca.org.au/news/": {
@@ -119,7 +117,7 @@
     "New link: Inflation forecasting review 2021",
     "New link: Rate of return review 2021"
    ],
-   "checked": "2026-12-20T21:21:12.028639+00:00",
+   "checked": "2026-12-21T21:10:03.093503+00:00",
    "v": 2
   },
   "https://dbct.com.au/": {
@@ -131,7 +129,7 @@
     "We believe our people are our greatest strength. By fostering a culture of accountability, innovation and continuous improvement, we empower our teams to perform at their best and return home safely every day.",
     "As we look to the future, DBCT P/L remains committed to sustainable growth, responsible operations, and creating long-term value for our stakeholders."
    ],
-   "checked": "2026-12-20T21:21:12.279572+00:00",
+   "checked": "2026-12-21T21:10:03.723008+00:00",
    "v": 2
   },
   "https://www.gaming.nv.gov/about-us/gaming-revenue-information-gri/": {
@@ -519,7 +517,7 @@
     "New link: GRI Feb 2020",
     "New link: GRI Jan 2020"
    ],
-   "checked": "2026-12-20T21:20:18.072713+00:00",
+   "checked": "2026-12-21T21:09:09.983519+00:00",
    "v": 2
   },
   "https://www.abs.gov.au/statistics/economy/price-indexes-and-inflation/monthly-consumer-price-index-indicator/latest-release": {
@@ -596,7 +594,7 @@
     "New link: ABS announces the Monthly CPI to start in November 2025",
     "New link: Original publication date29 October 2025 Evolving Australia's Consumer Price Index View article"
    ],
-   "checked": "2026-12-20T21:21:09.408694+00:00",
+   "checked": "2026-12-21T21:10:00.912655+00:00",
    "v": 2
   }
  }
