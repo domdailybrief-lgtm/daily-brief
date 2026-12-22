@@ -2,13 +2,19 @@
  "agem_month": "2026-11-01",
  "pages": {
   "https://www.liquorandgaming.nsw.gov.au/news-and-media": {
-   "hash": "91536882ef4f9c774dde3e5816b2c451e363fe63d00f3cc73ac4221021c5f87b",
+   "hash": "10a0118a1a2cefa07ccb7863e318bed612f031f76568709bb121c8191f1e3a4a",
    "lines": [
     "Subscribe to the monthly Hospitality and Racing NSW newsletter to stay updated on the latest industry news.",
     "For media enquiries, please conact media@liquorandgaming.nsw.gov.au",
     "For more information about liquor and gaming regulation, training and policy in NSW see Liquor & Gaming NSW.",
+    "Liquor & Gaming NSW launches investigations into three registered clubs",
+    "Liquor & Gaming NSW (L&GNSW) has commenced investigations into three Sydney registered clubs, examining allegations and concerns relating to governance, gaming operations, harm minimisation measures and compliance with regulatory obligations.",
+    "Minns Labor Government appoints provider to implement Statewide Exclusion Register in key milestone for gaming reform rollout",
+    "The Minns Labor Government has taken a major step in delivering its landmark gambling harm minimisation reforms, with the appointment of experienced provider Dataworks Group to build and operate the NSW Statewide Exclusion Register.",
     "Liquor & Gaming NSW LinkedIn is now live!",
     "The Liquor & Gaming NSW LinkedIn page has officially launched and will be your source for the latest updates, insights and information from the regulator for NSW's liquor, gaming, wagering and racing sectors.",
+    "Hospitality and Racing Newsletter December 2026",
+    "Read the latest updates with key announcements, regulatory updates and information relevant to industry and stakeholders to stay informed.",
     "Hospitality Concierge connects with regional venues across Snowy Valleys and Riverina",
     "The Liquor & Gaming NSW (L&GNSW) free Hospitality Concierge has wrapped up its final regional outreach tour for 2026, bringing face-to-face support and practical advice to hospitality businesses across the Snowy Valleys and Riverina.",
     "New board members appointed to liquor and gaming regulator",
@@ -21,16 +27,10 @@
     "From 1 December 2026, you will be able to access a digital version of your Responsible Supply of Alcohol Training (RSAT) credential through CredsVault , a digital credential management platform.",
     "ILGA issues five-year bans after patron death and serious compliance failures",
     "Investigations into the death of an intoxicated patron at the Club Hotel in Glen Innes and compliance failures at other New England venues have resulted in separate five-year bans for the hotel's former approved manager and licensee.",
-    "$6.6 million infrastructure boost for local communities",
-    "Thirty-five community projects across NSW will share in $6.6 million through the latest round of the NSW Government's Infrastructure Grants program, supporting new and upgraded facilities that strengthen local communities.",
-    "Release of the revised Facial Recognition Technology Code (November 2026)",
-    "A revised version of the Facial Recognition Technology (FRT) Code of Practice (the Code) has been published.",
-    "Venues urged to strengthen ID checks as Schoolies celebrations begin",
-    "Liquor & Gaming NSW (L&GNSW) is reminding licensed venues across NSW to strengthen age verification practices ahead of the Schoolies period, with inspectors set to visit popular holiday destinations including Byron Bay.",
-    "New link: Special event extended trading - new events added for 2027",
-    "New link: Release of the revised Facial Recognition Technology Code (November 2026)"
+    "New link: Hospitality and Racing Newsletter December 2026",
+    "New link: Special event extended trading - new events added for 2027"
    ],
-   "checked": "2026-12-21T21:09:09.246541+00:00",
+   "checked": "2026-12-22T21:10:10.681608+00:00",
    "v": 2
   },
   "https://www.nicc.nsw.gov.au/": {
@@ -59,7 +59,7 @@
     "Sign up below to receive our monthly newsletter directly to your inbox. You can also read previous issues of our Industry News.",
     "New link: Strategy 2029"
    ],
-   "checked": "2026-12-21T21:09:09.588259+00:00",
+   "checked": "2026-12-22T21:10:11.174909+00:00",
    "v": 2
   },
   "https://www.abs.gov.au/statistics/industry/tourism-and-transport/overseas-arrivals-and-departures-australia/latest-release": {
@@ -76,13 +76,13 @@
     "New link: Overseas arrivals and departures, Australia - 2025-26 financial year",
     "New link: Overseas Arrivals and Departures, Australia methodology, October 2026"
    ],
-   "checked": "2026-12-21T21:10:00.536144+00:00",
+   "checked": "2026-12-22T21:11:02.414200+00:00",
    "v": 2
   },
   "https://www.qca.org.au/news/": {
-   "hash": "9e00bec971c62504a2c5a8a6af0bb708febe0a1092d6a16f176e651a5fc701b3",
+   "hash": "6288b0512d39f8ebcd7786e357ad50ada89cfa2c946e404fc928e38c35d460f1",
    "lines": [
-    "Aurizon Network's 2017 access undertaking (UT5)",
+    "Aurizon Network's 2017 access undertaking (UT5+)",
     "Aurizon Network's 2017 draft access undertaking",
     "Aurizon Network's 2016 access undertaking (UT4)",
     "Queensland Rail's 2025 access undertaking (AU3)",
@@ -117,7 +117,7 @@
     "New link: Inflation forecasting review 2021",
     "New link: Rate of return review 2021"
    ],
-   "checked": "2026-12-21T21:10:03.093503+00:00",
+   "checked": "2026-12-22T21:11:04.921252+00:00",
    "v": 2
   },
   "https://dbct.com.au/": {
@@ -129,7 +129,7 @@
     "We believe our people are our greatest strength. By fostering a culture of accountability, innovation and continuous improvement, we empower our teams to perform at their best and return home safely every day.",
     "As we look to the future, DBCT P/L remains committed to sustainable growth, responsible operations, and creating long-term value for our stakeholders."
    ],
-   "checked": "2026-12-21T21:10:03.723008+00:00",
+   "checked": "2026-12-22T21:11:05.611646+00:00",
    "v": 2
   },
   "https://www.gaming.nv.gov/about-us/gaming-revenue-information-gri/": {
@@ -517,7 +517,7 @@
     "New link: GRI Feb 2020",
     "New link: GRI Jan 2020"
    ],
-   "checked": "2026-12-21T21:09:09.983519+00:00",
+   "checked": "2026-12-22T21:10:11.407564+00:00",
    "v": 2
   },
   "https://www.abs.gov.au/statistics/economy/price-indexes-and-inflation/monthly-consumer-price-index-indicator/latest-release": {
@@ -594,7 +594,7 @@
     "New link: ABS announces the Monthly CPI to start in November 2025",
     "New link: Original publication date29 October 2025 Evolving Australia's Consumer Price Index View article"
    ],
-   "checked": "2026-12-21T21:10:00.912655+00:00",
+   "checked": "2026-12-22T21:11:02.733239+00:00",
    "v": 2
   }
  }
