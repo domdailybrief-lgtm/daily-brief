@@ -30,7 +30,7 @@
     "New link: Hospitality and Racing Newsletter December 2026",
     "New link: Special event extended trading - new events added for 2027"
    ],
-   "checked": "2026-12-29T21:10:56.072657+00:00",
+   "checked": "2026-12-30T21:10:00.096938+00:00",
    "v": 2
   },
   "https://www.nicc.nsw.gov.au/": {
@@ -59,7 +59,7 @@
     "Sign up below to receive our monthly newsletter directly to your inbox. You can also read previous issues of our Industry News.",
     "New link: Strategy 2029"
    ],
-   "checked": "2026-12-29T21:10:56.462070+00:00",
+   "checked": "2026-12-30T21:10:00.667460+00:00",
    "v": 2
   },
   "https://www.abs.gov.au/statistics/industry/tourism-and-transport/overseas-arrivals-and-departures-australia/latest-release": {
@@ -117,7 +117,7 @@
     "New link: Inflation forecasting review 2021",
     "New link: Rate of return review 2021"
    ],
-   "checked": "2026-12-29T21:11:49.852822+00:00",
+   "checked": "2026-12-30T21:10:55.195802+00:00",
    "v": 2
   },
   "https://dbct.com.au/": {
@@ -129,15 +129,16 @@
     "We believe our people are our greatest strength. By fostering a culture of accountability, innovation and continuous improvement, we empower our teams to perform at their best and return home safely every day.",
     "As we look to the future, DBCT P/L remains committed to sustainable growth, responsible operations, and creating long-term value for our stakeholders."
    ],
-   "checked": "2026-12-29T21:11:50.709028+00:00",
+   "checked": "2026-12-30T21:10:56.035066+00:00",
    "v": 2
   },
   "https://www.gaming.nv.gov/about-us/gaming-revenue-information-gri/": {
-   "hash": "9cc9cc231e215abd1e0969d9b191471f9bc5ff2e9a994daef2f610ce847c07a5",
+   "hash": "aaaf5f5613bedd28810860f78dd3e6c0f4f827f16c2bee9ebb2d71f570e3f60f",
    "lines": [
     "The Monthly Revenue Report is a summary of revenue information for nonrestricted gaming activity. Each report reflects 1-month, 3-month, and 12-month data. Prior to 2004, only fiscal and calendar year-end reports are available.",
     "| 2026 Gaming Revenue Information |  |  |",
     "| Current Month Summary | Three Month Summary | Twelve Month Summary |",
+    "| GRI Nov 2026 | 09/01/26 - 11/30/26 | 12/01/25 - 11/30/26 |",
     "| GRI Oct 2026 | 08/01/26 - 10/31/26 | 11/01/25 - 10/31/26 |",
     "| GRI Sep 2026 | 07/01/26 - 09/30/26 | 10/01/25 - 09/30/26 |",
     "| GRI Aug 2026 | 06/01/26 - 08/31/26 | 09/01/25 - 08/31/26 |",
@@ -434,6 +435,7 @@
     "| GRI Mar 2004 | 01/01/04 - 03/31/04 | 04/01/03 - 03/31/04 |",
     "| GRI Feb 2004 | 12/01/03 - 02/28/04 | 03/01/03 - 02/28/04 |",
     "| GRI Jan 2004 | 11/01/03 - 01/31/04 | 02/01/03 - 01/31/04 |",
+    "New link: GRI Nov 2026",
     "New link: GRI Oct 2026",
     "New link: GRI Sep 2026",
     "New link: GRI Aug 2026",
@@ -517,7 +519,7 @@
     "New link: GRI Feb 2020",
     "New link: GRI Jan 2020"
    ],
-   "checked": "2026-12-29T21:10:56.685097+00:00",
+   "checked": "2026-12-30T21:10:00.901823+00:00",
    "v": 2
   },
   "https://www.abs.gov.au/statistics/economy/price-indexes-and-inflation/monthly-consumer-price-index-indicator/latest-release": {
